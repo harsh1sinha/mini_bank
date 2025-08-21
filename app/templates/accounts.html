@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Accounts for {{ user.username }}</h2>
+
+<div class="mb-4">
+    <h4>Create New Account</h4>
+    <form method="post" action="/accounts/create" class="d-flex gap-2">
+        <select name="account_type" class="form-select w-auto" required>
+            <option value="savings">Savings</option>
+            <option value="current">Current</option>
+        </select>
+        <button type="submit" class="btn btn-success">Create</button>
+    </form>
+</div>
+
+<h4>Your Accounts</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Balance</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for account in accounts %}
+        <tr>
+            <td>{{ account.id }}</td>
+            <td>{{ account.account_type }}</td>
+            <td>₹{{ account.balance }}</td>
+            <td>
+                <form method="post" action="/accounts/deposit/{{ account.id }}" class="d-inline">
+                    <input type="number" step="0.01" name="amount" placeholder="Deposit" class="form-control d-inline w-50">
+                    <button type="submit" class="btn btn-sm btn-primary">Deposit</button>
+                </form>
+                <form method="post" action="/accounts/withdraw/{{ account.id }}" class="d-inline">
+                    <input type="number" step="0.01" name="amount" placeholder="Withdraw" class="form-control d-inline w-50">
+                    <button type="submit" class="btn btn-sm btn-warning">Withdraw</button>
+                </form>
+                <a href="/transactions/{{ account.id }}" class="btn btn-sm btn-info">History</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="mt-4">
+    <h4>Transfer Money</h4>
+    <form method="post" action="/accounts/transfer" class="row g-2">
+        <div class="col">
+            <input type="number" name="from_account" class="form-control" placeholder="From Account ID" required>
+        </div>
+        <div class="col">
+            <input type="number" name="to_account" class="form-control" placeholder="To Account ID" required>
+        </div>
+        <div class="col">
+            <input type="number" step="0.01" name="amount" class="form-control" placeholder="Amount" required>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-success">Transfer</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Welcome, {{ user.username }} 👋</h2>
+        <p class="text-muted">Logged in as <strong>{{ user.email }}</strong></p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-3 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">💼 Manage Accounts</h5>
+                    <p class="card-text text-muted">View balances, add accounts, and track transactions.</p>
+                    <a href="/accounts" class="btn btn-primary w-100">Go to Accounts</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-3 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🚪 Logout</h5>
+                    <p class="card-text text-muted">Securely and safely log out of your bank account </p>
+                    <br>
+                    <a href="/logout" class="btn btn-danger w-100">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
